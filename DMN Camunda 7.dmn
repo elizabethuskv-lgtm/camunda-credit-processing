@@ -1,13 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" id="Definitions_0drp5ao" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" xmlns:modeler="http://camunda.org/schema/modeler/1.0" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:modeler="http://camunda.org/schema/modeler/1.0" xmlns:biodi="http://bpmn.io/schema/dmn/biodi/2.0" id="Definitions_0drp5ao" name="DRD" namespace="http://camunda.org/schema/1.0/dmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.24.0">
   <decision id="Decision_113omgt" name="Decision 1">
     <decisionTable id="DecisionTable_0262h2i">
-      <input id="Input_1">
-        <inputExpression id="InputExpression_1" typeRef="string">
-          <text></text>
+      <input id="Input_1" label="Скоринговый балл" biodi:width="192">
+        <inputExpression id="InputExpression_1" typeRef="integer" expressionLanguage="">
+          <text>score</text>
         </inputExpression>
       </input>
-      <output id="Output_1" typeRef="string" />
+      <input id="InputClause_0tzi5jr" label="Сумма" biodi:width="192">
+        <inputExpression id="LiteralExpression_0lxbz1g" typeRef="long">
+          <text>amount</text>
+        </inputExpression>
+      </input>
+      <input id="InputClause_03y9tyb" label="Срок">
+        <inputExpression id="LiteralExpression_1r5dyz5" typeRef="integer">
+          <text>term</text>
+        </inputExpression>
+      </input>
+      <output id="Output_1" label="Решение" typeRef="string" />
+      <rule id="DecisionRule_0ebbfft">
+        <inputEntry id="UnaryTests_09bw0y1">
+          <text>&lt;400 </text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1qte6x3">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1twf4r5">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1eem2hv">
+          <text>Отказать</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_01o42b3">
+        <inputEntry id="UnaryTests_0czihmr">
+          <text>&gt;=700</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_08k65bl">
+          <text>&lt;=500000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_1jyc6nl">
+          <text>&lt;=36</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0ait6vq">
+          <text>Одобрить</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_10jchd3">
+        <inputEntry id="UnaryTests_0btc2j5">
+          <text>[400..700)</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_166q73i">
+          <text></text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_115owb8">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1o62uoy">
+          <text>Ручная проверка</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_1bq05jn">
+        <inputEntry id="UnaryTests_14bmno0">
+          <text>&gt;=700</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_0yppyxy">
+          <text>&gt;500000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_10n96nq">
+          <text></text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_1a8otsx">
+          <text>Ручная проверка</text>
+        </outputEntry>
+      </rule>
+      <rule id="DecisionRule_0vzbe92">
+        <inputEntry id="UnaryTests_05mtqq7">
+          <text>&gt;=700</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_05wm6ps">
+          <text>&lt;=500000</text>
+        </inputEntry>
+        <inputEntry id="UnaryTests_18gh043">
+          <text>&gt;36</text>
+        </inputEntry>
+        <outputEntry id="LiteralExpression_0yegy50">
+          <text>Ручная проверка</text>
+        </outputEntry>
+      </rule>
     </decisionTable>
   </decision>
   <dmndi:DMNDI>
