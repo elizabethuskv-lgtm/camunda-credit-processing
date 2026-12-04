@@ -17,7 +17,7 @@
           <text>term</text>
         </inputExpression>
       </input>
-      <output id="Output_1" label="Решение" typeRef="string" />
+      <output id="Output_1" label="Решение" name="CreditDecision" typeRef="string" biodi:width="192" />
       <rule id="DecisionRule_0ebbfft">
         <inputEntry id="UnaryTests_09bw0y1">
           <text>&lt;400 </text>
